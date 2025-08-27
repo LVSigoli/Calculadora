@@ -37,6 +37,7 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btnDiv).setOnClickListener { onOperationClick('÷') }
 
         findViewById<Button>(R.id.btnEquals).setOnClickListener{onEqualsClick()}
+        findViewById<Button>(R.id.btnClear).setOnClickListener{clearAll()}
     }
 
     private fun onDigitClick(digit:String){
