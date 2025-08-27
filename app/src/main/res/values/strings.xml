@@ -1,4 +1,5 @@
 <resources>
     <string name="app_name">Calculadora</string>
     <string name="content_desc_display">Visor da calculadora</string>
+    <string name="msg_div_zero">[ERROR] DIVISÃO POR ZERO</string>
 </resources>
