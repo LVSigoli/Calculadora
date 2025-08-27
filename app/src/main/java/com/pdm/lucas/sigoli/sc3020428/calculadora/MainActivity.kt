@@ -35,6 +35,8 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btnSub).setOnClickListener { onOperationClick('−') }
         findViewById<Button>(R.id.btnMul).setOnClickListener { onOperationClick('×') }
         findViewById<Button>(R.id.btnDiv).setOnClickListener { onOperationClick('÷') }
+
+        findViewById<Button>(R.id.btnEquals).setOnClickListener{onEqualsClick()}
     }
 
     private fun onDigitClick(digit:String){
@@ -84,4 +86,17 @@ class MainActivity : AppCompatActivity() {
         val asLong = value.toLong()
         return if (value == asLong.toDouble()) asLong.toString() else value.toString()
     }
+
+    private fun onEqualsClick(){
+        val second = display.text.toString().toDoubleOrNull() ?: 0.0
+
+        if (firstOperand == null || pendingOperand == null) return
+
+        val result = compute(firstOperand!!, second, pendingOperand!!) ?: return clearAll()
+
+        display.text = formatResult(result)
+
+        firstOperand = null
+        pendingOperand = null
+        isUserTypingRef = false}
 }
